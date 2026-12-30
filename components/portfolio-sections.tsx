@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, Menu, X } from 'lucide-react'
-import { configuredValue, emailUrl, projectUrl, siteConfig, whatsappUrl } from '@/lib/config'
+import { configuredValue, gmailComposeUrl, projectUrl, siteConfig, whatsappUrl } from '@/lib/config'
 import { useLanguage } from '@/components/language-provider'
 import { PastryCaseStudyTab, type PastryCaseStudyContent } from '@/components/pastry-case-study'
 import { ImageLightbox, type LightboxImage } from '@/components/image-lightbox'
@@ -235,88 +235,16 @@ function FooterLink({ href, label, missing }: { href: string | null; label: stri
 
 export function ContactSection() {
   const { t } = useLanguage()
-  const mailLink = emailUrl(t.nav.contact)
+  const prepareLink = gmailComposeUrl(t.nav.contact)
   const linkedIn = configuredValue(siteConfig.linkedinUrl) ? siteConfig.linkedinUrl : null
   const whatsapp = whatsappUrl()
 
   return (
     <section className="contact section-pad" id="contact">
       <div className="section-kicker"><span>{t.contactLabel}</span><span>{t.contactAside}</span></div>
-      <div className="contact-main"><p className="eyebrow">{t.contactEyebrow}</p><h2 className="font-serif"><RichText text={t.contactTitle} /></h2><p>{t.contactDescription}</p><InquiryForm mailLink={mailLink} /></div>
-      <footer className="footer"><a className="wordmark" href="#top" aria-label={t.homeLabel}>Joaquin <span>Rodriguez</span></a><p>{t.footerDescription}</p><div className="footer-links"><FooterLink href={mailLink} label={t.emailLink} missing={t.missingLink} /><FooterLink href={linkedIn} label={t.linkedinLink} missing={t.missingLink} /><FooterLink href={whatsapp} label={t.whatsappLink} missing={t.missingLink} /></div><span className="copyright">© {new Date().getFullYear()} · {t.copyright}</span></footer>
+      <div className="contact-main"><p className="eyebrow">{t.contactEyebrow}</p><h2 className="font-serif"><RichText text={t.contactTitle} /></h2><p>{t.contactDescription}</p>{prepareLink && <a className="button button-sage" href={prepareLink} target="_blank" rel="noreferrer">{t.submitInquiry} <ArrowRight aria-hidden="true" /></a>}</div>
+      <footer className="footer"><a className="wordmark" href="#top" aria-label={t.homeLabel}>Joaquin <span>Rodriguez</span></a><p>{t.footerDescription}</p><div className="footer-links"><FooterLink href={prepareLink} label={t.emailLink} missing={t.missingLink} /><FooterLink href={linkedIn} label={t.linkedinLink} missing={t.missingLink} /><FooterLink href={whatsapp} label={t.whatsappLink} missing={t.missingLink} /></div><span className="copyright">© {new Date().getFullYear()} · {t.copyright}</span></footer>
     </section>
-  )
-}
-
-function InquiryForm({ mailLink }: { mailLink: string | null }) {
-  const { t, language } = useLanguage()
-  const [feedback, setFeedback] = useState<'' | 'validation' | 'email-missing' | 'prepared'>('')
-  const [errors, setErrors] = useState<Record<string, 'required' | 'email'>>({})
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const form = event.currentTarget
-    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea'))
-    const nextErrors: Record<string, 'required' | 'email'> = {}
-    let firstInvalid: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | undefined
-
-    fields.forEach((field) => {
-      const invalidEmail = field instanceof HTMLInputElement && field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value)
-      if (field.required && !field.value.trim()) {
-        nextErrors[field.name] = 'required'
-        firstInvalid ||= field
-      } else if (invalidEmail) {
-        nextErrors[field.name] = 'email'
-        firstInvalid ||= field
-      }
-    })
-
-    setErrors(nextErrors)
-    if (Object.keys(nextErrors).length) {
-      setFeedback('validation')
-      firstInvalid?.focus()
-      return
-    }
-
-    if (!mailLink) {
-      setFeedback('email-missing')
-      return
-    }
-
-    const values = new FormData(form)
-    const serviceValue = String(values.get('service'))
-    const serviceLabel = t.serviceOptions.find((option) => option.value === serviceValue)?.label ?? serviceValue
-    const subject = language === 'es' ? `Consulta de proyecto: ${serviceLabel}` : `Project inquiry: ${serviceLabel}`
-    const body = [
-      `${t.name}: ${values.get('name')}`,
-      `${t.email}: ${values.get('email')}`,
-      `${t.business}: ${values.get('business')}`,
-      `${t.serviceNeeded}: ${serviceLabel}`, 
-      '',
-      String(values.get('project')),
-    ].join('\n')
-    window.location.href = emailUrl(subject, body) ?? '#contact'
-    setFeedback('prepared')
-  }
-
-  const errorFor = (name: string) => {
-    const error = errors[name]
-    return error === 'email' ? t.validationEmail : error === 'required' ? t.validationRequired : ''
-  }
-  const feedbackMessage = feedback === 'validation' ? t.validationAll : feedback === 'email-missing' ? t.emailNotConfigured : feedback === 'prepared' ? t.emailPrepared : ''
-  return (
-    <form className="inquiry-form" onSubmit={handleSubmit} noValidate>
-      <div className="form-fields">
-        <label>{t.name}<input name="name" autoComplete="name" required aria-invalid={Boolean(errorFor('name'))} aria-describedby={errorFor('name') ? 'error-name' : undefined} />{errorFor('name') && <span className="form-error" id="error-name">{errorFor('name')}</span>}</label>
-        <label>{t.email}<input name="email" type="email" autoComplete="email" required aria-invalid={Boolean(errorFor('email'))} aria-describedby={errorFor('email') ? 'error-email' : undefined} />{errorFor('email') && <span className="form-error" id="error-email">{errorFor('email')}</span>}</label>
-        <label>{t.business}<input name="business" autoComplete="organization" required aria-invalid={Boolean(errorFor('business'))} aria-describedby={errorFor('business') ? 'error-business' : undefined} />{errorFor('business') && <span className="form-error" id="error-business">{errorFor('business')}</span>}</label>
-        <label>{t.serviceNeeded}<select name="service" defaultValue="" required aria-invalid={Boolean(errorFor('service'))} aria-describedby={errorFor('service') ? 'error-service' : undefined}><option value="" disabled>{t.selectService}</option>{t.serviceOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select>{errorFor('service') && <span className="form-error" id="error-service">{errorFor('service')}</span>}</label>
-        <label className="form-wide">{t.projectDescription}<textarea name="project" rows={4} required aria-invalid={Boolean(errorFor('project'))} aria-describedby={errorFor('project') ? 'error-project' : undefined} />{errorFor('project') && <span className="form-error" id="error-project">{errorFor('project')}</span>}</label>
-      </div>
-      <button className="button button-sage" type="submit">{t.submitInquiry} <ArrowRight aria-hidden="true" /></button>
-      <p className="contact-config">{t.emailConfigNotice}</p>
-      <p className="form-feedback" aria-live="polite">{feedbackMessage}</p>
-    </form>
   )
 }
 

@@ -361,23 +361,13 @@ h2 { margin: 0; font-size: clamp(2.6rem, 5.6vw, 5.4rem); line-height: 1.02; lett
 
 .contact { padding-bottom: 0; background: var(--primary); color: var(--primary-foreground); }
 .contact .section-kicker { color: var(--secondary); }
-.contact-main { max-width: 840px; padding: 6rem 0 7rem; }
+.contact-main { max-width: 840px; padding: 4rem 0 4.5rem; }
 .contact-main .eyebrow { color: var(--secondary); }
 .contact-main h2 { font-size: clamp(3rem, 6vw, 6rem); }
 .contact-main h2 em { color: var(--secondary); }
 .contact-main > p:not(.eyebrow) { max-width: 530px; margin: 1.5rem 0 2rem; color: var(--primary-foreground); font-size: .95rem; }
 .button-sage { color: var(--foreground); background: var(--secondary); }
 .contact-config { display: block; margin-top: .8rem; color: var(--secondary); font-family: var(--font-mono); font-size: .58rem; }
-.inquiry-form { max-width: 760px; margin-top: 2.5rem; }
-.form-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.5rem; }
-.form-fields label { display: flex; flex-direction: column; gap: .4rem; color: var(--secondary); font-size: .71rem; }
-.form-fields input, .form-fields select, .form-fields textarea { width: 100%; border: 1px solid rgb(245 243 238 / 45%); border-radius: 0; padding: .7rem .75rem; background: transparent; color: var(--primary-foreground); outline-offset: 3px; }
-.form-fields select option { background: var(--background); color: var(--foreground); }
-.form-fields textarea { resize: vertical; }
-.form-wide { grid-column: 1 / -1; }
-.form-feedback { min-height: 1.5rem; margin: .5rem 0 0; color: var(--secondary); font-size: .75rem; }
-.form-error { color: var(--secondary); font-size: .68rem; }
-.form-fields [aria-invalid='true'] { border-color: var(--muted); }
 .footer-placeholder { color: var(--secondary); font-size: .68rem; }
 .footer { display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: center; gap: 1.5rem; padding: 1.5rem 0 1.3rem; border-top: 1px solid rgb(245 243 238 / 30%); }
 .footer .wordmark { color: var(--primary-foreground); }
@@ -565,10 +555,8 @@ h2 { margin: 0; font-size: clamp(2.6rem, 5.6vw, 5.4rem); line-height: 1.02; lett
   .trust { padding-top: 1rem; }
   .trust-content h2 { font-size: clamp(2.8rem, 11vw, 4rem); }
   .trust-points { grid-column: 1; flex-direction: column; }
-  .contact-main { padding: 4rem 0 5rem; }
+  .contact-main { padding: 3rem 0 3.5rem; }
   .contact-main h2 { font-size: clamp(3.1rem, 12vw, 4.6rem); }
-  .form-fields { grid-template-columns: 1fr; gap: 1rem; }
-  .form-wide { grid-column: auto; }
   .footer { grid-template-columns: 1fr 1fr; gap: 1rem; }
   .footer > p { grid-column: 1 / -1; grid-row: 2; }
   .footer-links { grid-column: 1 / -1; grid-row: 3; justify-content: flex-start; gap: 1.3rem; }

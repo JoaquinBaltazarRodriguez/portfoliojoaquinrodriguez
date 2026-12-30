@@ -27,6 +27,13 @@ export function emailUrl(subject: string, body = '') {
   return `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`
 }
 
+export function gmailComposeUrl(subject = '') {
+  if (!configuredValue(siteConfig.email)) return null
+  const params = new URLSearchParams({ view: 'cm', fs: '1', to: siteConfig.email })
+  if (subject) params.set('su', subject)
+  return `https://mail.google.com/mail/?${params.toString()}`
+}
+
 export function whatsappUrl() {
   const digits = siteConfig.whatsappNumber.replace(/\D/g, '')
   return configuredValue(siteConfig.whatsappNumber) && digits ? `https://wa.me/${digits}` : null
