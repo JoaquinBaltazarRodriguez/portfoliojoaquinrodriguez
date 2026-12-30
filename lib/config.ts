@@ -1,9 +1,9 @@
 export const siteConfig = {
   brandName: 'Joaquin Rodriguez',
-  email: 'YOUR_EMAIL_HERE',
-  whatsappNumber: 'YOUR_WHATSAPP_NUMBER_HERE',
-  linkedinUrl: 'YOUR_LINKEDIN_URL_HERE',
-  profileImage: '/images/YOUR_PROFILE_IMAGE_HERE.jpg',
+  email: 'joaquinbaltazarrodriguez2003@gmail.com',
+  whatsappNumber: '3764645806',
+  linkedinUrl: 'https://www.linkedin.com/in/joaquin-rodriguez-5b11272a2/',
+  profileImage: '/images/retrato-joaquin.png',
   // Replace each placeholder with its real URL. The C&C Pastelería URL feeds the
   // official-website modal CTA; the NEXUS URL opens the project in a new tab.
   projects: {
