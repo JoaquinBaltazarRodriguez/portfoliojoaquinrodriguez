@@ -9,7 +9,7 @@ export const siteConfig = {
   projects: {
     'las-4-r': 'YOUR_LAS_4R_PROJECT_URL_HERE',
     'cc-pasteleria': 'https://pasteleriacyc.vercel.app/',
-    nexus: 'YOUR_NEXUS_PROJECT_URL_HERE',
+    nexus: 'https://nexusapp-gamma.vercel.app/',
   },
 } as const
 
